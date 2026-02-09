@@ -1,0 +1,67 @@
+SVG – Bullet % = 
+VAR TotalWidth = 150
+VAR BarWidth = 90
+VAR Height = 35
+VAR BarHeight = 10
+
+VAR FactValue =
+    SELECTEDVALUE ( 'Категорий'[This Year] )
+
+VAR PlanValue =
+    SELECTEDVALUE ( 'Категорий'[Goal] )
+
+VAR ProgressRaw =
+    DIVIDE ( FactValue, PlanValue )
+
+VAR Progress =
+    IF ( ISBLANK ( ProgressRaw ), 0, ProgressRaw )
+
+VAR FilledWidth =
+    MAX ( 1, INT ( MIN ( Progress, 1 ) * BarWidth ) )
+
+VAR PercentText =
+    FORMAT ( Progress * 100, "0" ) & UNICHAR ( 160 ) & "%"
+
+VAR MainColor =
+    SWITCH (
+        TRUE(),
+        Progress >= 1,   "#4F9E85",   -- спокойный зелёный
+        Progress >= 0.9,"#9CA3AF",   -- около плана
+        "#C46A6A"                    -- мягкий красный
+    )
+
+VAR BarY =
+    INT ( ( Height - BarHeight ) / 2 )
+
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg'
+      width='" & TotalWidth & "'
+      height='" & Height & "'>" &
+
+    "<rect x='0'
+          y='" & BarY & "'
+          width='" & BarWidth & "'
+          height='" & BarHeight & "'
+          rx='3'
+          fill='#E5E7EB' />" &
+
+    "<rect x='0'
+          y='" & BarY & "'
+          width='" & FilledWidth & "'
+          height='" & BarHeight & "'
+          rx='3'
+          fill='" & MainColor & "' />" &
+
+    "<text x='" & ( BarWidth + 6 ) & "'
+          y='" & INT ( Height / 2 ) & "'
+          font-size='11'
+          font-family='Segoe UI'
+          font-weight='500'
+          dominant-baseline='middle'
+          text-anchor='start'
+          fill='" & MainColor & "'>" &
+        PercentText &
+    "</text>" &
+
+"</svg>"

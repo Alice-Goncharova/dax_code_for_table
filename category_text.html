@@ -1,0 +1,25 @@
+SVG – Category = 
+VAR TotalWidth = 160
+VAR Height = 35
+
+VAR CategoryText =
+    SELECTEDVALUE ( 'Категорий'[Category] )
+
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg'
+      width='" & TotalWidth & "'
+      height='" & Height & "'>" &
+
+    "<text x='0'
+          y='" & INT ( Height / 2 ) & "'
+          font-size='11'
+          font-family='Segoe UI'
+          font-weight='500'
+          dominant-baseline='middle'
+          text-anchor='start'
+          fill='#374151'>" &
+        CategoryText &
+    "</text>" &
+
+"</svg>"

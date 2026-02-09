@@ -1,0 +1,82 @@
+SVG – Status = 
+VAR StatusValue =
+    SELECTEDVALUE ( 'Категорий'[Status] )
+
+VAR Width = 82
+VAR Height = 35
+VAR PillHeight = 22
+
+VAR PillY = INT ( ( Height - PillHeight ) / 2 )
+VAR PillCenterY = PillY + INT ( PillHeight / 2 )
+
+VAR IconX = 8
+VAR TextX = 24
+
+VAR BgColor =
+    SWITCH (
+        StatusValue,
+        "positive", "#DCFCE7",
+        "neutral",  "#E5E7EB",
+        "negative", "#FEE2E2",
+        "#E5E7EB"
+    )
+
+VAR IconColor =
+    SWITCH (
+        StatusValue,
+        "positive", "#16A34A",
+        "neutral",  "#64748B",
+        "negative", "#DC2626",
+        "#64748B"
+    )
+
+VAR Icon =
+    SWITCH (
+        StatusValue,
+        "positive", "✔",
+        "neutral",  "●",
+        "negative", "✖",
+        "●"
+    )
+
+VAR Label =
+    SWITCH (
+        StatusValue,
+        "positive", "On plan",
+        "neutral",  "Near plan",
+        "negative", "Off plan",
+        "Unknown"
+    )
+
+RETURN
+"data:image/svg+xml;utf8," &
+"<svg xmlns='http://www.w3.org/2000/svg'
+     width='" & Width & "'
+     height='" & Height & "'>" &
+
+    "<rect x='0'
+          y='" & PillY & "'
+          width='" & Width & "'
+          height='" & PillHeight & "'
+          rx='11'
+          fill='" & BgColor & "' />" &
+
+    "<text x='" & IconX & "'
+          y='" & PillCenterY & "'
+          font-size='10'
+          font-family='Segoe UI'
+          dominant-baseline='middle'
+          fill='" & IconColor & "'>" &
+        Icon &
+    "</text>" &
+
+    "<text x='" & TextX & "'
+          y='" & PillCenterY & "'
+          font-size='11'
+          font-family='Segoe UI'
+          dominant-baseline='middle'
+          fill='" & IconColor & "'>" &
+        Label &
+    "</text>" &
+
+"</svg>"
